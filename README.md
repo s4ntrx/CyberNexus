@@ -136,6 +136,7 @@ Firewall on the admin laptop: `sudo ufw allow 5081/udp` (plus `sudo ufw allow 50
 git init -b main
 git add .
 git commit -m "CyberNexus: cyber cafe admin system"
-git remote add origin https://github.com/<your-username>/CyberNexus.git
+git remote add origin https://github.com/s4ntrx/CyberNexus.git
 git push -u origin main
 ```
+acabc289f55d92b02a9697603dd8c78c5cc5d5d0419437d2
