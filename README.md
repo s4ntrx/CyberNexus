@@ -68,7 +68,7 @@ Open `http://localhost:5080`. If `ufw` is active: `sudo ufw allow 5080/tcp`. Giv
 
 ## Install the agent on clients
 
-Edit `src/CyberNexus.Agent/appsettings.json`: set `ServerUrl` to `http://<admin-laptop-ip>:5080` and `Token` to the token from the server. Then publish from the admin laptop:
+Edit `src/CyberNexus.Agent/appsettings.json`: set `Token` to the token from the server. Leave `ServerUrl` empty to find the server automatically (see LAN discovery), or set it to `http://<admin-laptop-ip>:5080`. Then publish from the admin laptop:
 
 ```bash
 dotnet publish src/CyberNexus.Agent -c Release -r win-x64   --self-contained -p:PublishSingleFile=true -o dist/agent-win
@@ -95,6 +95,19 @@ WantedBy=multi-user.target
 ```
 
 `sudo systemctl enable --now cybernexus-agent`
+
+## LAN discovery
+
+When the laptop's IP changes, agents find it again on their own.
+
+- Server: listens on UDP 5081 and answers discovery requests with its HTTP port and host name.
+- Agent: if `Agent:ServerUrl` is empty, or the connection fails `Discovery:FailuresBeforeDiscovery` times in a row (default 3), it broadcasts a request, waits 2 s, and connects to the sender's IP. If nothing answers it retries with backoff (5 s, 10 s, 20 s, up to 60 s).
+- If `ServerUrl` is set and reachable, discovery is never used.
+- The reply carries an HMAC of a fresh random nonce, keyed with the agent token. The token itself is never sent, and an agent ignores any reply that does not prove the sender knows it, so a rogue device never receives the token.
+
+Settings (same keys in both `appsettings.json` files): `Discovery:Enabled`, `Discovery:UdpPort`, and on the agent `Discovery:FailuresBeforeDiscovery`.
+
+Firewall on the admin laptop: `sudo ufw allow 5081/udp` (plus `sudo ufw allow 5080/tcp`). Broadcasts do not cross routers, VLANs or Wi-Fi with client isolation.
 
 ## Known limits (read before the demo)
 

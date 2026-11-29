@@ -25,6 +25,8 @@ if (string.IsNullOrWhiteSpace(builder.Configuration["Agents:Token"]))
 
 builder.Services.AddDbContext<CyberNexusDb>(o => o.UseSqlite($"Data Source={Path.Combine(dataDir, "cybernexus.db")}"));
 builder.Services.Configure<BillingOptions>(builder.Configuration.GetSection("Billing"));
+builder.Services.Configure<DiscoveryOptions>(builder.Configuration.GetSection("Discovery"));
+builder.Services.AddHostedService<DiscoveryService>();
 builder.Services.AddSingleton<AgentRegistry>();
 builder.Services.AddSingleton<NetworkScanner>();
 builder.Services.AddScoped<Dispatcher>();
