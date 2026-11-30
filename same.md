@@ -10,3 +10,4 @@ $cfg.Agent.Token -ceq "acabc289f55d92b02a9697603dd8c78c5cc5d5d0419437d2"
 $cfg = Get-Content appsettings.json -Raw | ConvertFrom-Json
 $cfg.Agent.Token.Length
 $cfg.Agent.Token -ceq $token
+`aba4527e7a42bb5d09e3665026db1b428892878e8f9af4a9`
